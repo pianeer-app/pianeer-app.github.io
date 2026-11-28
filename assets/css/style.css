@@ -608,6 +608,10 @@ h1 {
 }
 .final .cta-row { justify-content: center; }
 
+/* --- Closing call to action (pricing section) ----------------------------- */
+
+#pricing .cta-row { justify-content: center; margin-top: 32px; }
+
 /* --- Footer --------------------------------------------------------------- */
 
 footer {

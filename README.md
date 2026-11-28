@@ -84,23 +84,23 @@ The site has been checked in Chromium and in Mobile Safari on the iOS 18
 simulator at 375pt, which is the narrowest phone worth worrying about and the
 browser most visitors from the App Store listing will arrive in.
 
-## Before the app goes live
+## The App Store link
 
-Three things are placeholders until Pianeer is approved.
+Pianeer is live, and the store buttons point at the listing:
 
-**1. The App Store links.** Search the HTML for `APPSTORE_URL`:
-
-```bash
-grep -rn "APPSTORE_URL" .
+```
+https://apps.apple.com/app/pianeer-sight-reading/id6809223966
 ```
 
-Each marked `<a>` currently points at `#pricing` or `#` and reads "Coming soon
-to the App Store". Replace the `href` with the real listing URL
-(`https://apps.apple.com/app/id<YOUR_APP_ID>`) and change the small line above
-the button from "Coming soon to the" to "Download on the". Also update the
-"Coming to the App Store" button in the nav bar of `index.html`.
+That is the storefront-neutral form — Apple redirects each visitor to their own
+country's store, so it is the one to use rather than a `/se/` or `/us/` URL.
+There are three places it appears in `index.html`: the nav bar button, the hero
+button, and the button that closes the pricing section. The JSON-LD block in the
+`<head>` also carries it as `url` and `installUrl`.
 
-**2. Apple's official badge.** The store buttons are plain, unbranded links
+## Still outstanding
+
+**1. Apple's official badge.** The store buttons are plain, unbranded links
 styled to look like a store button — they do *not* reproduce Apple's badge
 artwork. Once the app is live, download the official "Download on the App Store"
 badge from
@@ -108,7 +108,7 @@ badge from
 and swap it into the `.appstore` element, which is sized for it. Apple requires
 their own artwork rather than a lookalike.
 
-**3. The canonical URL.** Each page has a `<link rel="canonical">` pointing at
+**2. The canonical URL.** Each page has a `<link rel="canonical">` pointing at
 `https://pianeer-app.github.io/`. If you set up a custom domain, update all
 three (and add a `CNAME` file).
 
